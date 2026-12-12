@@ -76,6 +76,10 @@ HTML_CONTENT = """
         .console-text::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Toast Animation */
+        .toast-enter { animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
     </style>
 </head>
 <body class="bg-grid h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
@@ -100,6 +104,9 @@ HTML_CONTENT = """
         </div>
     </header>
 
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-24 right-6 z-50 flex flex-col gap-3"></div>
+
     <!-- Main Content -->
     <main class="flex-1 flex flex-col lg:flex-row overflow-hidden p-4 lg:p-6 gap-6 relative z-10">
         
@@ -111,7 +118,7 @@ HTML_CONTENT = """
                 <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
                     <i data-lucide="zap" class="text-cyan-400"></i> Full Auto
                 </h2>
-                <p class="text-xs text-slate-400 mb-4">Generate -> Join Guild -> Start Matches</p>
+                <p class="text-xs text-slate-400 mb-4">Generate 4 Accounts -> Join Guild -> Start Matches</p>
                 
                 <div class="space-y-3 mb-4">
                     <input type="text" id="auto-guild" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Guild ID">
@@ -124,7 +131,7 @@ HTML_CONTENT = """
 
             <!-- Manual Controls -->
             <div class="glass p-5 rounded-2xl fade-in">
-                <h2 class="text-lg font-bold text-white mb-3">1. Generate</h2>
+                <h2 class="text-lg font-bold text-white mb-3">1. Generate 4 Accounts</h2>
                 <button onclick="triggerAction('1')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg font-bold transition-colors text-sm">Run Generator</button>
             </div>
 
@@ -161,6 +168,7 @@ HTML_CONTENT = """
         const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
         const ws = new WebSocket(wsProtocol + window.location.host + '/ws');
         const consoleBox = document.getElementById('console');
+        const toastContainer = document.getElementById('toast-container');
         
         let autoState = 0; // 0=off, 1=generate, 2=guild, 3=match
         let autoGuild = "", autoRounds = "";
@@ -179,6 +187,9 @@ HTML_CONTENT = """
                 consoleBox.appendChild(div);
                 consoleBox.scrollTop = consoleBox.scrollHeight;
             } 
+            else if (data.type === 'account_generated') {
+                showToast("Account Generated!", data.message);
+            }
             else if (data.type === 'prompt') {
                 const msg = data.message;
                 
@@ -215,6 +226,27 @@ HTML_CONTENT = """
                 }
             }
         };
+
+        function showToast(title, desc) {
+            const toast = document.createElement('div');
+            toast.className = 'glass p-4 rounded-xl border-l-4 border-l-green-500 text-white shadow-2xl flex items-center gap-3 toast-enter w-72';
+            toast.innerHTML = `
+                <div class="bg-green-500/20 p-2 rounded-full"><i data-lucide="check-circle" class="text-green-400 w-6 h-6"></i></div>
+                <div>
+                    <h4 class="font-bold text-sm text-green-400">${title}</h4>
+                    <p class="text-xs text-slate-300 mt-1">${desc}</p>
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+            lucide.createIcons();
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s';
+                setTimeout(() => toast.remove(), 500);
+            }, 5000);
+        }
 
         function startAuto() {
             autoGuild = document.getElementById('auto-guild').value;
@@ -344,20 +376,46 @@ from rank_config import MATCH_MODE, MODE_LABEL, WORKER_FILE, require_mode
 from br_lifecycle import next_br_requeue_delay
 from br_match_deadline import BR_MATCH_FALLBACK_EXIT_CODE
 
-async def run_script(script_name):
-    print(f"  Starting {script_name}...", flush=True)
+# --- NEW: Real Generator Runner with Popup Detection ---
+async def run_generator(limit=4):
+    print("  Starting Account Generator...", flush=True)
     proc = await asyncio.create_subprocess_exec(
-        sys.executable, "-u", str(ROOT/script_name),
+        sys.executable, "-u", str(ROOT/'guest_generator.py'),
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.STDOUT,
         cwd=str(ROOT)
     )
+    
+    count = 0
     while True:
         line = await proc.stdout.readline()
         if not line: break
-        print("  " + line.decode('utf-8', errors='replace').strip(), flush=True)
+        text = line.decode('utf-8', errors='replace').strip()
+        print("  [GEN] " + text, flush=True)
+        
+        # Detect success (guest_generator.py prints "Guest {uid} saved")
+        if "Guest" in text and "saved" in text:
+            count += 1
+            try:
+                uid = text.split("Guest ")[1].split(" ")[0]
+                msg = f"UID: {uid} saved successfully!"
+            except:
+                msg = "New account saved!"
+                
+            if active_websocket and web_loop:
+                asyncio.run_coroutine_threadsafe(
+                    active_websocket.send_text(json.dumps({"type": "account_generated", "message": msg})),
+                    web_loop
+                )
+            
+            # Limit to 4 accounts for Auto Pipeline
+            if limit and count >= limit:
+                print(f"  Reached limit of {limit} accounts. Stopping generator.", flush=True)
+                proc.terminate()
+                break
+                
     await proc.wait()
-    print(f"  {script_name} finished.", flush=True)
+    print("  Account Generator finished.", flush=True)
 
 def select_accounts():
     accounts=load_accounts(str(ROOT/'account.json'))
@@ -541,7 +599,7 @@ async def main():
             
             if choice=='0': break
             if choice=='1': 
-                await run_script('generate_accounts.py')
+                await run_generator(limit=4) # Generate exactly 4 for auto-pipeline
             elif choice=='2': await join_guild()
             elif choice=='3': await start_matches()
             elif choice=='4':
