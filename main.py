@@ -118,9 +118,10 @@ HTML_CONTENT = """
                 <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
                     <i data-lucide="zap" class="text-cyan-400"></i> Full Auto
                 </h2>
-                <p class="text-xs text-slate-400 mb-4">Generate 4 Accounts -> Join Guild -> Start Matches</p>
+                <p class="text-xs text-slate-400 mb-4">Generate -> Join Guild -> Start Matches</p>
                 
                 <div class="space-y-3 mb-4">
+                    <input type="number" id="auto-count" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Accounts to Generate (e.g. 4)" min="1" value="4">
                     <input type="text" id="auto-guild" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Guild ID">
                     <input type="number" id="auto-rounds" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Matches per squad" min="1">
                 </div>
@@ -131,7 +132,7 @@ HTML_CONTENT = """
 
             <!-- Manual Controls -->
             <div class="glass p-5 rounded-2xl fade-in">
-                <h2 class="text-lg font-bold text-white mb-3">1. Generate 4 Accounts</h2>
+                <h2 class="text-lg font-bold text-white mb-3">1. Generate Accounts</h2>
                 <button onclick="triggerAction('1')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg font-bold transition-colors text-sm">Run Generator</button>
             </div>
 
@@ -171,7 +172,7 @@ HTML_CONTENT = """
         const toastContainer = document.getElementById('toast-container');
         
         let autoState = 0; // 0=off, 1=generate, 2=guild, 3=match
-        let autoGuild = "", autoRounds = "";
+        let autoGuild = "", autoRounds = "", autoCount = 4;
 
         ws.onmessage = function(event) {
             const data = JSON.parse(event.data);
@@ -194,13 +195,14 @@ HTML_CONTENT = """
                 const msg = data.message;
                 
                 // AUTO PIPELINE LOGIC
-                if (msg.includes("Select Option")) {
+                if (msg.includes("How many accounts")) {
+                    ws.send(autoCount + "\\n");
+                }
+                else if (msg.includes("Select Option")) {
                     if (autoState === 1) {
-                        // Generator finished, move to Guild
                         autoState = 2;
                         ws.send("2\\n");
                     } else if (autoState === 2) {
-                        // Guild finished, move to Match
                         autoState = 3;
                         ws.send("3\\n");
                     }
@@ -240,7 +242,6 @@ HTML_CONTENT = """
             toastContainer.appendChild(toast);
             lucide.createIcons();
             
-            // Remove after 5 seconds
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transition = 'opacity 0.5s';
@@ -249,9 +250,11 @@ HTML_CONTENT = """
         }
 
         function startAuto() {
+            autoCount = document.getElementById('auto-count').value;
             autoGuild = document.getElementById('auto-guild').value;
             autoRounds = document.getElementById('auto-rounds').value;
-            if(!autoGuild || !autoRounds) return alert("Please fill Guild ID and Matches!");
+            
+            if(!autoCount || !autoGuild || !autoRounds) return alert("Please fill all fields (Count, Guild, Matches)!");
             
             autoState = 1;
             consoleBox.innerHTML = '';
@@ -376,9 +379,16 @@ from rank_config import MATCH_MODE, MODE_LABEL, WORKER_FILE, require_mode
 from br_lifecycle import next_br_requeue_delay
 from br_match_deadline import BR_MATCH_FALLBACK_EXIT_CODE
 
-# --- NEW: Real Generator Runner with Popup Detection ---
-async def run_generator(limit=4):
-    print("  Starting Account Generator...", flush=True)
+async def run_generator(limit=None):
+    if limit is None:
+        try:
+            raw = input("  How many accounts to generate? (0 for unlimited): ").strip()
+            limit = int(raw)
+            if limit <= 0: limit = None
+        except (ValueError, EOFError):
+            limit = 4 # Default fallback
+
+    print(f"  Starting Account Generator (Target: {limit if limit else 'Unlimited'})...", flush=True)
     proc = await asyncio.create_subprocess_exec(
         sys.executable, "-u", str(ROOT/'guest_generator.py'),
         stdout=asyncio.subprocess.PIPE,
@@ -408,7 +418,6 @@ async def run_generator(limit=4):
                     web_loop
                 )
             
-            # Limit to 4 accounts for Auto Pipeline
             if limit and count >= limit:
                 print(f"  Reached limit of {limit} accounts. Stopping generator.", flush=True)
                 proc.terminate()
@@ -599,7 +608,7 @@ async def main():
             
             if choice=='0': break
             if choice=='1': 
-                await run_generator(limit=4) # Generate exactly 4 for auto-pipeline
+                await run_generator() # Will prompt for limit
             elif choice=='2': await join_guild()
             elif choice=='3': await start_matches()
             elif choice=='4':
