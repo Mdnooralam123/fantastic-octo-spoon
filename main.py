@@ -1,4 +1,4 @@
-"""MIDxCYBERZONE — standalone BR RANK frontend with Premium Web Dashboard."""
+"""MIDxCYBERZONE — standalone BR RANK frontend with Premium Web Dashboard & Auto Pipeline."""
 import asyncio
 from asyncio import create_task as _create_task, gather as _gather, shield as _shield
 import json
@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 
 # ==========================================
-# 🌐 WEB UI DASHBOARD (PREMIUM FULL UI)
+# 🌐 WEB UI DASHBOARD (FULL PREMIUM AUTO UI)
 # ==========================================
 app = FastAPI()
 input_queue = queue.Queue()
@@ -46,43 +46,43 @@ HTML_CONTENT = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YASH x PRO | Premium Panel</title>
+    <title>YASH x PRO | Auto Bot</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        body { background-color: #030712; color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        body { background-color: #050810; color: #f8fafc; font-family: 'Inter', sans-serif; overflow: hidden; }
         h1, h2, h3, .brand-font { font-family: 'Orbitron', sans-serif; }
         
-        /* Cyberpunk Background */
+        /* Background Grid */
         .bg-grid {
-            background-image: linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
-            background-size: 30px 30px;
+            background-image: linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
         }
         
         /* Glassmorphism */
         .glass {
-            background: rgba(17, 24, 39, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.8);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
         }
-        
-        /* Glowing effects */
-        .glow-border { position: relative; }
-        .glow-border::before {
-            content: ''; position: absolute; inset: -2px;
-            background: linear-gradient(45deg, #06b6d4, #8b5cf6, #ec4899, #06b6d4);
-            background-size: 400%; z-index: -1; filter: blur(10px); opacity: 0.3; border-radius: inherit;
-            animation: glowing 20s linear infinite; transition: opacity 0.3s ease;
+
+        /* Glowing Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            transition: all 0.3s ease;
         }
-        .glow-border:hover::before { opacity: 0.8; }
-        @keyframes glowing { 0% { background-position: 0 0; } 50% { background-position: 400% 0; } 100% { background-position: 0 0; } }
-        
+        .btn-glow:hover { box-shadow: 0 0 40px rgba(6, 182, 212, 0.8); transform: scale(1.02); }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
         /* Console */
-        .console-text { font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.5; }
+        .console-text { font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; }
         .console-text::-webkit-scrollbar { width: 6px; }
         .console-text::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
         
@@ -90,228 +90,115 @@ HTML_CONTENT = """
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* Modal */
-        .modal-overlay { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); }
-        .modal-content { animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        /* Status Pulse */
+        .status-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
     </style>
 </head>
-<body class="bg-grid h-screen flex overflow-hidden selection:bg-cyan-500 selection:text-white">
+<body class="bg-grid h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
 
-    <!-- SIDEBAR -->
-    <aside class="w-20 lg:w-64 glass border-r border-slate-800 flex flex-col items-center lg:items-start py-6 px-4 z-20 transition-all duration-300">
-        <div class="flex items-center gap-3 mb-10 w-full pl-2">
-            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.5)]">
-                <i data-lucide="skull" class="text-white w-6 h-6"></i>
+    <!-- Header -->
+    <header class="h-20 glass border-b border-slate-800 flex items-center justify-between px-6 lg:px-10 z-20">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.5)]">
+                <i data-lucide="skull" class="text-white w-7 h-7"></i>
             </div>
-            <div class="hidden lg:block">
-                <h1 class="brand-font font-bold text-xl text-white tracking-widest">YASH <span class="text-cyan-400">×</span> PRO</h1>
-                <p class="text-[10px] text-slate-400 tracking-widest">PREMIUM EDITION</p>
-            </div>
-        </div>
-        
-        <nav class="flex flex-col gap-2 w-full">
-            <button onclick="switchTab('dashboard')" class="nav-btn active flex items-center gap-4 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all w-full">
-                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-                <span class="hidden lg:block font-medium">Dashboard</span>
-            </button>
-            <button onclick="switchTab('generate')" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all w-full">
-                <i data-lucide="users" class="w-5 h-5"></i>
-                <span class="hidden lg:block font-medium">Generator</span>
-            </button>
-            <button onclick="switchTab('guild')" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all w-full">
-                <i data-lucide="shield" class="w-5 h-5"></i>
-                <span class="hidden lg:block font-medium">Join Guild</span>
-            </button>
-            <button onclick="switchTab('matches')" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all w-full">
-                <i data-lucide="crosshair" class="w-5 h-5"></i>
-                <span class="hidden lg:block font-medium">BR Matches</span>
-            </button>
-            <button onclick="switchTab('accounts')" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all w-full">
-                <i data-lucide="database" class="w-5 h-5"></i>
-                <span class="hidden lg:block font-medium">Accounts</span>
-            </button>
-        </nav>
-
-        <div class="mt-auto w-full">
-            <button onclick="triggerAction('0')" class="flex items-center gap-4 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition-all w-full border border-red-500/20">
-                <i data-lucide="power" class="w-5 h-5"></i>
-                <span class="hidden lg:block font-medium">Stop Bot</span>
-            </button>
-        </div>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 flex flex-col relative z-10 overflow-hidden">
-        
-        <!-- Top Navbar -->
-        <header class="h-20 glass border-b border-slate-800 flex items-center justify-between px-6 lg:px-10">
             <div>
-                <h2 id="page-title" class="brand-font text-2xl font-bold text-white">Dashboard</h2>
-                <p class="text-xs text-slate-400 mt-1">Welcome to the ultimate BR Rank control panel.</p>
+                <h1 class="brand-font font-bold text-2xl text-white tracking-widest">YASH <span class="text-cyan-400">×</span> PRO</h1>
+                <p class="text-[10px] text-slate-400 tracking-widest uppercase">Premium Auto Control</p>
             </div>
-            <div class="flex items-center gap-4">
-                <div class="flex items-center gap-2 bg-slate-800/50 border border-slate-700 px-3 py-1.5 rounded-full">
-                    <span class="relative flex h-3 w-3">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                    </span>
-                    <span id="status-text" class="text-xs font-semibold text-green-400 tracking-wider">SYSTEM OFFLINE</span>
-                </div>
-                <div class="h-10 w-10 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center border-2 border-slate-800 cursor-pointer">
-                    <span class="font-bold text-white">Y</span>
-                </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 bg-slate-800/50 border border-slate-700 px-4 py-2 rounded-full">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span id="status-text" class="text-xs font-bold text-green-400 tracking-wider status-pulse">ONLINE</span>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <!-- Scrollable Content Area -->
-        <div class="flex-1 overflow-y-auto p-6 lg:p-10 pb-32">
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden p-4 lg:p-6 gap-6 relative z-10">
+        
+        <!-- Left Side: Controls -->
+        <div class="w-full lg:w-1/3 flex flex-col gap-6">
             
-            <!-- DASHBOARD TAB -->
-            <div id="tab-dashboard" class="tab-content fade-in block">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                    <div class="glass p-6 rounded-2xl border-l-4 border-l-cyan-500">
-                        <p class="text-slate-400 text-sm mb-1">System Status</p>
-                        <h3 class="text-2xl font-bold text-white">Active</h3>
+            <!-- Auto Pipeline Card -->
+            <div class="glass p-6 rounded-2xl border-l-4 border-l-cyan-500 fade-in relative overflow-hidden">
+                <!-- Decoration -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                
+                <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                    <i data-lucide="zap" class="text-cyan-400"></i> Auto Pipeline
+                </h2>
+                <p class="text-sm text-slate-400 mb-6">Enter details below and let the bot do everything automatically.</p>
+                
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 block">Guild ID</label>
+                        <div class="relative">
+                            <i data-lucide="shield" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4"></i>
+                            <input type="text" id="guild-id" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder-slate-600" placeholder="e.g. 123456789">
+                        </div>
                     </div>
-                    <div class="glass p-6 rounded-2xl border-l-4 border-l-purple-500">
-                        <p class="text-slate-400 text-sm mb-1">Total Squads</p>
-                        <h3 class="text-2xl font-bold text-white">Auto-Detect</h3>
-                    </div>
-                    <div class="glass p-6 rounded-2xl border-l-4 border-l-green-500">
-                        <p class="text-slate-400 text-sm mb-1">Developer</p>
-                        <h3 class="text-xl font-bold text-white">@YASHBHAIx</h3>
+                    <div>
+                        <label class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 block">Matches per Squad</label>
+                        <div class="relative">
+                            <i data-lucide="crosshair" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4"></i>
+                            <input type="number" id="rounds" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder-slate-600" placeholder="e.g. 10" min="1" max="10000">
+                        </div>
                     </div>
                 </div>
 
-                <!-- Console -->
-                <div class="glass rounded-2xl overflow-hidden flex flex-col h-[400px]">
-                    <div class="bg-slate-900/80 px-4 py-2 border-b border-slate-800 flex justify-between items-center">
-                        <div class="flex items-center gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                            <span class="ml-2 text-xs text-slate-400 font-mono">system_logs.sh</span>
-                        </div>
-                        <button onclick="document.getElementById('console').innerHTML=''" class="text-xs text-slate-500 hover:text-white flex items-center gap-1">
-                            <i data-lucide="trash-2" class="w-3 h-3"></i> Clear
-                        </button>
-                    </div>
-                    <div id="console" class="p-4 flex-1 overflow-y-auto console-text text-green-400 bg-[#0a0f18]"></div>
-                </div>
+                <button onclick="startAuto()" class="btn-glow w-full py-4 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-2">
+                    <i data-lucide="play-circle"></i> START FULL AUTO
+                </button>
             </div>
 
-            <!-- GENERATE TAB -->
-            <div id="tab-generate" class="tab-content fade-in hidden">
-                <div class="max-w-2xl mx-auto mt-10 text-center">
-                    <div class="w-24 h-24 mx-auto bg-cyan-500/10 rounded-full flex items-center justify-center mb-6 border border-cyan-500/30">
-                        <i data-lucide="users" class="w-12 h-12 text-cyan-400"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold text-white mb-4">Generate Guest Accounts</h2>
-                    <p class="text-slate-400 mb-8">Auto-generate new Free Fire guest accounts and save them securely to your database.</p>
-                    <button onclick="triggerAction('1')" class="glow-border bg-gradient-to-r from-cyan-600 to-blue-700 text-white font-bold py-4 px-10 rounded-xl text-lg hover:scale-105 transition-transform flex items-center justify-center gap-3 w-full md:w-auto mx-auto">
-                        <i data-lucide="cpu"></i> Start Generation
-                    </button>
-                </div>
-            </div>
-
-            <!-- GUILD TAB -->
-            <div id="tab-guild" class="tab-content fade-in hidden">
-                <div class="max-w-2xl mx-auto mt-10">
-                    <div class="glass p-8 rounded-3xl text-center">
-                        <div class="w-20 h-20 mx-auto bg-purple-500/10 rounded-full flex items-center justify-center mb-6 border border-purple-500/30">
-                            <i data-lucide="shield" class="w-10 h-10 text-purple-400"></i>
-                        </div>
-                        <h2 class="text-3xl font-bold text-white mb-4">Join Guild</h2>
-                        <p class="text-slate-400 mb-8">Send join requests to a specific guild using all available accounts.</p>
-                        
-                        <div class="relative max-w-md mx-auto">
-                            <i data-lucide="hash" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
-                            <input type="text" id="guild-id-input" class="w-full bg-slate-900/50 border border-slate-700 rounded-xl py-4 pl-12 pr-4 text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all placeholder-slate-600" placeholder="Enter Guild ID">
-                        </div>
-                        <button onclick="startGuildJoin()" class="mt-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-4 px-10 rounded-xl text-lg w-full md:w-auto hover:scale-105 transition-transform">
-                            Send Join Requests
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MATCHES TAB -->
-            <div id="tab-matches" class="tab-content fade-in hidden">
-                <div class="max-w-2xl mx-auto mt-10">
-                    <div class="glass p-8 rounded-3xl text-center">
-                        <div class="w-20 h-20 mx-auto bg-green-500/10 rounded-full flex items-center justify-center mb-6 border border-green-500/30">
-                            <i data-lucide="crosshair" class="w-10 h-10 text-green-400"></i>
-                        </div>
-                        <h2 class="text-3xl font-bold text-white mb-4">Start BR Matches</h2>
-                        <p class="text-slate-400 mb-8">Start automatic BR Ranked matchmaking in parallel squads.</p>
-                        
-                        <div class="relative max-w-md mx-auto">
-                            <i data-lucide="repeat" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
-                            <input type="number" id="rounds-input" class="w-full bg-slate-900/50 border border-slate-700 rounded-xl py-4 pl-12 pr-4 text-white focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all placeholder-slate-600" placeholder="Matches per squad (e.g. 10)" min="1" max="10000">
-                        </div>
-                        <button onclick="startMatchmaking()" class="mt-6 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-bold py-4 px-10 rounded-xl text-lg w-full md:w-auto hover:scale-105 transition-transform">
-                            Start Matchmaking
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ACCOUNTS TAB -->
-            <div id="tab-accounts" class="tab-content fade-in hidden">
-                <div class="glass rounded-2xl overflow-hidden">
-                    <div class="p-6 border-b border-slate-800 flex justify-between items-center">
-                        <h2 class="text-xl font-bold text-white flex items-center gap-2"><i data-lucide="database" class="text-cyan-400"></i> Saved Accounts</h2>
-                        <button onclick="triggerAction('4')" class="text-sm bg-slate-800 hover:bg-slate-700 text-white py-2 px-4 rounded-lg transition-colors">Refresh List</button>
-                    </div>
-                    <div id="accounts-table" class="p-6 text-slate-400 text-center">
-                        Click 'Refresh List' to load accounts.
-                    </div>
-                </div>
+            <!-- Generate Card -->
+            <div class="glass p-6 rounded-2xl fade-in">
+                <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                    <i data-lucide="users" class="text-purple-400"></i> Generate Accounts
+                </h2>
+                <p class="text-xs text-slate-400 mb-4">Generate new guest accounts. It will run continuously in the background.</p>
+                <button onclick="triggerAction('1')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="cpu"></i> Start Generator
+                </button>
             </div>
 
         </div>
+
+        <!-- Right Side: Logs -->
+        <div class="w-full lg:w-2/3 glass rounded-2xl flex flex-col overflow-hidden fade-in">
+            <div class="bg-slate-900/80 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 text-xs text-slate-400 font-mono">bot_logs.sh</span>
+                </div>
+                <button onclick="document.getElementById('console').innerHTML=''" class="text-xs text-slate-500 hover:text-white flex items-center gap-1">
+                    <i data-lucide="trash-2" class="w-3 h-3"></i> Clear
+                </button>
+            </div>
+            <div id="console" class="p-5 flex-1 overflow-y-auto console-text text-green-400 bg-[#050810]"></div>
+        </div>
+
     </main>
-
-    <!-- MODAL FOR INPUT (GUILD ID / ROUNDS) -->
-    <div id="custom-modal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center">
-        <div class="glass p-8 rounded-3xl max-w-sm w-full mx-4 modal-content border border-cyan-500/30">
-            <h3 id="modal-title" class="text-xl font-bold text-white mb-2">Input Required</h3>
-            <p id="modal-desc" class="text-sm text-slate-400 mb-4">Please provide the required information.</p>
-            <input type="text" id="modal-input" class="w-full bg-slate-900/80 border border-slate-600 rounded-xl p-3 text-white focus:outline-none focus:border-cyan-400 mb-4">
-            <div class="flex gap-3">
-                <button onclick="closeModal()" class="flex-1 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">Cancel</button>
-                <button onclick="submitModal()" class="flex-1 py-2 rounded-lg bg-cyan-600 text-white hover:bg-cyan-500 transition-colors font-bold">Submit</button>
-            </div>
-        </div>
-    </div>
 
     <script>
         lucide.createIcons();
         
-        // Navigation Logic
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('block'));
-            
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-            document.getElementById(`tab-${tabId}`).classList.add('block');
-            
-            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active', 'bg-slate-800', 'text-white'));
-            event.currentTarget.classList.add('active', 'bg-slate-800', 'text-white');
-
-            // Update Title
-            const titles = { dashboard: "Dashboard", generate: "Generator", guild: "Join Guild", matches: "BR Matches", accounts: "Accounts" };
-            document.getElementById('page-title').innerText = titles[tabId];
-        }
-
-        // WebSocket
         const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
         const ws = new WebSocket(wsProtocol + window.location.host + '/ws');
         const consoleBox = document.getElementById('console');
         const statusText = document.getElementById('status-text');
         
-        let currentAction = '';
+        let autoState = 0; // 0=off, 1=joining guild, 2=starting matches
+        let autoGuild = "";
+        let autoRounds = "";
 
         ws.onopen = () => { 
             statusText.innerText = "SYSTEM ONLINE"; 
@@ -328,7 +215,7 @@ HTML_CONTENT = """
             const data = JSON.parse(event.data);
             
             if (data.type === 'output') {
-                // Filter out ugly ASCII banner and prompt text
+                // Filter out ugly ASCII banner
                 if(data.message.includes("██╗") || data.message.includes("PREMIUM EDITION") || data.message.includes("SQUAD CONTROL") || data.message.includes("Select Option") || data.message.includes("Developer :") || data.message.includes("Channel :")) return;
                 
                 const div = document.createElement('div');
@@ -338,70 +225,58 @@ HTML_CONTENT = """
                 consoleBox.scrollTop = consoleBox.scrollHeight;
             } 
             else if (data.type === 'prompt') {
-                const msg = data.message;
-                if (msg.includes("Account numbers")) {
-                    // Auto-fill 'all' for smooth experience
-                    ws.send("all\\n");
+                // AUTO PIPELINE LOGIC
+                if (autoState === 1) {
+                    if (data.message.includes("Account numbers")) {
+                        ws.send("all\\n");
+                    } else if (data.message.includes("Guild ID")) {
+                        ws.send(autoGuild + "\\n");
+                    } else if (data.message.includes("Select Option")) {
+                        // Guild joined successfully, now start matches
+                        autoState = 2;
+                        logToConsole("Guild join process finished. Starting Matches...");
+                        ws.send("3\\n");
+                    }
                 } 
-                else if (msg.includes("Guild ID")) {
-                    openModal("Guild ID Required", "Enter the Guild ID to send requests to.", "number");
-                } 
-                else if (msg.includes("Matches per squad")) {
-                    openModal("Match Count", "How many matches should each squad play?", "number");
+                else if (autoState === 2) {
+                    if (data.message.includes("Matches per squad")) {
+                        ws.send(autoRounds + "\\n");
+                        autoState = 0; // Done
+                        logToConsole("Auto Pipeline Completed Successfully!");
+                    }
                 }
             }
         };
 
+        function logToConsole(msg) {
+            const div = document.createElement('div');
+            div.className = 'mb-1 fade-in text-cyan-400 font-bold';
+            div.innerText = `[AUTO] ${msg}`;
+            consoleBox.appendChild(div);
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        function startAuto() {
+            const guild = document.getElementById('guild-id').value;
+            const rounds = document.getElementById('rounds').value;
+            
+            if(!guild || !rounds) {
+                alert("Please fill both Guild ID and Matches!");
+                return;
+            }
+            
+            autoGuild = guild;
+            autoRounds = rounds;
+            autoState = 1; // Start pipeline
+            
+            logToConsole("Initializing Auto Pipeline...");
+            ws.send("2\\n"); // Select Option 2 (Join Guild)
+        }
+
         function triggerAction(choice) {
             if (ws.readyState === WebSocket.OPEN) {
                 ws.send(choice + "\\n");
-                if(choice === '4') {
-                    document.getElementById('accounts-table').innerHTML = `<div class="animate-pulse text-cyan-400">Loading accounts...</div>`;
-                }
-            } else {
-                alert("System is offline. Please wait...");
             }
-        }
-
-        // Modal Logic
-        function openModal(title, desc, inputType) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-desc').innerText = desc;
-            const input = document.getElementById('modal-input');
-            input.type = inputType;
-            input.value = '';
-            document.getElementById('custom-modal').classList.remove('hidden');
-            input.focus();
-        }
-
-        function closeModal() {
-            document.getElementById('custom-modal').classList.add('hidden');
-        }
-
-        function submitModal() {
-            const val = document.getElementById('modal-input').value;
-            if(val.trim() !== '') {
-                ws.send(val + "\\n");
-                closeModal();
-                switchTab('dashboard'); // Go to console to see logs
-            }
-        }
-
-        // Direct Actions
-        function startGuildJoin() {
-            const val = document.getElementById('guild-id-input').value;
-            if(!val) return alert("Enter Guild ID");
-            triggerAction('2'); // Select Option 2
-            setTimeout(() => ws.send(val + "\\n"), 500); // Send Guild ID after 500ms
-            switchTab('dashboard');
-        }
-
-        function startMatchmaking() {
-            const val = document.getElementById('rounds-input').value;
-            if(!val) return alert("Enter Rounds");
-            triggerAction('3'); // Select Option 3
-            setTimeout(() => ws.send(val + "\\n"), 500); // Send Rounds after 500ms
-            switchTab('dashboard');
         }
     </script>
 </body>
