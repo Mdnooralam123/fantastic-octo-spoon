@@ -1,4 +1,4 @@
-"""MIDxCYBERZONE — standalone BR RANK frontend with Premium Web Dashboard & Auto Pipeline."""
+"""MIDxCYBERZONE — standalone BR RANK frontend with Premium Web Dashboard."""
 import asyncio
 from asyncio import create_task as _create_task, gather as _gather, shield as _shield
 import json
@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 
 # ==========================================
-# 🌐 WEB UI DASHBOARD (FULL PREMIUM AUTO UI)
+# 🌐 WEB UI DASHBOARD
 # ==========================================
 app = FastAPI()
 input_queue = queue.Queue()
@@ -46,53 +46,36 @@ HTML_CONTENT = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YASH x PRO | Auto Bot</title>
+    <title>YASH x PRO | Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        body { background-color: #050810; color: #f8fafc; font-family: 'Inter', sans-serif; overflow: hidden; }
+        body { background-color: #050810; color: #f8fafc; font-family: 'Inter', sans-serif; }
         h1, h2, h3, .brand-font { font-family: 'Orbitron', sans-serif; }
-        
-        /* Background Grid */
         .bg-grid {
             background-image: linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
                               linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
             background-size: 40px 40px;
         }
-        
-        /* Glassmorphism */
         .glass {
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.7);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.05);
             box-shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
         }
-
-        /* Glowing Button */
         .btn-glow {
-            background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
-            background-size: 200% 200%;
-            animation: gradientShift 3s ease infinite;
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
             transition: all 0.3s ease;
         }
-        .btn-glow:hover { box-shadow: 0 0 40px rgba(6, 182, 212, 0.8); transform: scale(1.02); }
-        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-
-        /* Console */
+        .btn-glow:hover { box-shadow: 0 0 25px rgba(6, 182, 212, 0.8); transform: scale(1.02); }
         .console-text { font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.6; }
         .console-text::-webkit-scrollbar { width: 6px; }
         .console-text::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
-        
-        /* Animations */
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
-        /* Status Pulse */
-        .status-pulse { animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
     </style>
 </head>
 <body class="bg-grid h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
@@ -105,17 +88,15 @@ HTML_CONTENT = """
             </div>
             <div>
                 <h1 class="brand-font font-bold text-2xl text-white tracking-widest">YASH <span class="text-cyan-400">×</span> PRO</h1>
-                <p class="text-[10px] text-slate-400 tracking-widest uppercase">Premium Auto Control</p>
+                <p class="text-[10px] text-slate-400 tracking-widest uppercase">Premium Control Panel</p>
             </div>
         </div>
-        <div class="flex items-center gap-4">
-            <div class="flex items-center gap-2 bg-slate-800/50 border border-slate-700 px-4 py-2 rounded-full">
-                <span class="relative flex h-3 w-3">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                </span>
-                <span id="status-text" class="text-xs font-bold text-green-400 tracking-wider status-pulse">ONLINE</span>
-            </div>
+        <div class="flex items-center gap-2 bg-slate-800/50 border border-slate-700 px-4 py-2 rounded-full">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+            </span>
+            <span id="status-text" class="text-xs font-bold text-green-400 tracking-wider">ONLINE</span>
         </div>
     </header>
 
@@ -123,51 +104,41 @@ HTML_CONTENT = """
     <main class="flex-1 flex flex-col lg:flex-row overflow-hidden p-4 lg:p-6 gap-6 relative z-10">
         
         <!-- Left Side: Controls -->
-        <div class="w-full lg:w-1/3 flex flex-col gap-6">
+        <div class="w-full lg:w-1/3 flex flex-col gap-4 overflow-y-auto pr-2">
             
-            <!-- Auto Pipeline Card -->
-            <div class="glass p-6 rounded-2xl border-l-4 border-l-cyan-500 fade-in relative overflow-hidden">
-                <!-- Decoration -->
-                <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl"></div>
-                
+            <!-- Auto Pipeline -->
+            <div class="glass p-6 rounded-2xl border-l-4 border-l-cyan-500 fade-in relative">
                 <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
-                    <i data-lucide="zap" class="text-cyan-400"></i> Auto Pipeline
+                    <i data-lucide="zap" class="text-cyan-400"></i> Full Auto
                 </h2>
-                <p class="text-sm text-slate-400 mb-6">Enter details below and let the bot do everything automatically.</p>
+                <p class="text-xs text-slate-400 mb-4">Generate -> Join Guild -> Start Matches</p>
                 
-                <div class="space-y-4 mb-6">
-                    <div>
-                        <label class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 block">Guild ID</label>
-                        <div class="relative">
-                            <i data-lucide="shield" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4"></i>
-                            <input type="text" id="guild-id" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder-slate-600" placeholder="e.g. 123456789">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 block">Matches per Squad</label>
-                        <div class="relative">
-                            <i data-lucide="crosshair" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4"></i>
-                            <input type="number" id="rounds" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder-slate-600" placeholder="e.g. 10" min="1" max="10000">
-                        </div>
-                    </div>
+                <div class="space-y-3 mb-4">
+                    <input type="text" id="auto-guild" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Guild ID">
+                    <input type="number" id="auto-rounds" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Matches per squad" min="1">
                 </div>
-
-                <button onclick="startAuto()" class="btn-glow w-full py-4 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-2">
+                <button onclick="startAuto()" class="btn-glow w-full py-3 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2">
                     <i data-lucide="play-circle"></i> START FULL AUTO
                 </button>
             </div>
 
-            <!-- Generate Card -->
-            <div class="glass p-6 rounded-2xl fade-in">
-                <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                    <i data-lucide="users" class="text-purple-400"></i> Generate Accounts
-                </h2>
-                <p class="text-xs text-slate-400 mb-4">Generate new guest accounts. It will run continuously in the background.</p>
-                <button onclick="triggerAction('1')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
-                    <i data-lucide="cpu"></i> Start Generator
-                </button>
+            <!-- Manual Controls -->
+            <div class="glass p-5 rounded-2xl fade-in">
+                <h2 class="text-lg font-bold text-white mb-3">1. Generate</h2>
+                <button onclick="triggerAction('1')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg font-bold transition-colors text-sm">Run Generator</button>
             </div>
 
+            <div class="glass p-5 rounded-2xl fade-in">
+                <h2 class="text-lg font-bold text-white mb-3">2. Join Guild</h2>
+                <button onclick="triggerAction('2')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg font-bold transition-colors text-sm">Join Guild</button>
+            </div>
+
+            <div class="glass p-5 rounded-2xl fade-in">
+                <h2 class="text-lg font-bold text-white mb-3">3. Start Matches</h2>
+                <button onclick="triggerAction('3')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-lg font-bold transition-colors text-sm">Start Match</button>
+            </div>
+            
+            <button onclick="triggerAction('0')" class="w-full bg-red-900/50 hover:bg-red-800/80 border border-red-500/50 text-red-200 py-3 rounded-xl font-bold mt-2 transition-colors text-sm">STOP ALL</button>
         </div>
 
         <!-- Right Side: Logs -->
@@ -177,104 +148,87 @@ HTML_CONTENT = """
                     <div class="w-3 h-3 rounded-full bg-red-500"></div>
                     <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
                     <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                    <span class="ml-2 text-xs text-slate-400 font-mono">bot_logs.sh</span>
+                    <span class="ml-2 text-xs text-slate-400 font-mono">live_logs.sh</span>
                 </div>
-                <button onclick="document.getElementById('console').innerHTML=''" class="text-xs text-slate-500 hover:text-white flex items-center gap-1">
-                    <i data-lucide="trash-2" class="w-3 h-3"></i> Clear
-                </button>
+                <button onclick="document.getElementById('console').innerHTML=''" class="text-xs text-slate-500 hover:text-white">Clear</button>
             </div>
-            <div id="console" class="p-5 flex-1 overflow-y-auto console-text text-green-400 bg-[#050810]"></div>
+            <div id="console" class="p-4 flex-1 overflow-y-auto console-text text-green-400 bg-[#050810]"></div>
         </div>
-
     </main>
 
     <script>
         lucide.createIcons();
-        
         const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
         const ws = new WebSocket(wsProtocol + window.location.host + '/ws');
         const consoleBox = document.getElementById('console');
-        const statusText = document.getElementById('status-text');
         
-        let autoState = 0; // 0=off, 1=joining guild, 2=starting matches
-        let autoGuild = "";
-        let autoRounds = "";
-
-        ws.onopen = () => { 
-            statusText.innerText = "SYSTEM ONLINE"; 
-            statusText.classList.remove('text-red-400');
-            statusText.classList.add('text-green-400');
-        };
-        ws.onclose = () => { 
-            statusText.innerText = "SYSTEM OFFLINE"; 
-            statusText.classList.remove('text-green-400');
-            statusText.classList.add('text-red-400');
-        };
+        let autoState = 0; // 0=off, 1=generate, 2=guild, 3=match
+        let autoGuild = "", autoRounds = "";
 
         ws.onmessage = function(event) {
             const data = JSON.parse(event.data);
             
             if (data.type === 'output') {
-                // Filter out ugly ASCII banner
-                if(data.message.includes("██╗") || data.message.includes("PREMIUM EDITION") || data.message.includes("SQUAD CONTROL") || data.message.includes("Select Option") || data.message.includes("Developer :") || data.message.includes("Channel :")) return;
+                // Hide ASCII banner
+                if(data.message.includes("██╗") || data.message.includes("PREMIUM EDITION") || data.message.includes("SQUAD CONTROL") || data.message.includes("Select Option") || data.message.includes("Developer :")) return;
                 
                 const div = document.createElement('div');
                 div.className = 'mb-1 fade-in';
-                div.innerHTML = `<span class="text-cyan-500 mr-2">➜</span> ${data.message.trim()}`;
+                let color = data.message.toLowerCase().includes('error') || data.message.toLowerCase().includes('fail') ? 'text-red-400' : '';
+                div.innerHTML = `<span class="text-cyan-500 mr-2">➜</span> <span class="${color}">${data.message.trim()}</span>`;
                 consoleBox.appendChild(div);
                 consoleBox.scrollTop = consoleBox.scrollHeight;
             } 
             else if (data.type === 'prompt') {
+                const msg = data.message;
+                
                 // AUTO PIPELINE LOGIC
-                if (autoState === 1) {
-                    if (data.message.includes("Account numbers")) {
-                        ws.send("all\\n");
-                    } else if (data.message.includes("Guild ID")) {
-                        ws.send(autoGuild + "\\n");
-                    } else if (data.message.includes("Select Option")) {
-                        // Guild joined successfully, now start matches
+                if (msg.includes("Select Option")) {
+                    if (autoState === 1) {
+                        // Generator finished, move to Guild
                         autoState = 2;
-                        logToConsole("Guild join process finished. Starting Matches...");
+                        ws.send("2\\n");
+                    } else if (autoState === 2) {
+                        // Guild finished, move to Match
+                        autoState = 3;
                         ws.send("3\\n");
                     }
+                }
+                else if (msg.includes("Account numbers")) {
+                    ws.send("all\\n");
                 } 
-                else if (autoState === 2) {
-                    if (data.message.includes("Matches per squad")) {
+                else if (msg.includes("Guild ID")) {
+                    if (autoState === 2) ws.send(autoGuild + "\\n");
+                    else {
+                        let g = prompt("Enter Guild ID:");
+                        if(g) ws.send(g + "\\n");
+                    }
+                } 
+                else if (msg.includes("Matches per squad")) {
+                    if (autoState === 3) {
                         ws.send(autoRounds + "\\n");
                         autoState = 0; // Done
-                        logToConsole("Auto Pipeline Completed Successfully!");
+                    } else {
+                        let r = prompt("Enter Matches per squad:");
+                        if(r) ws.send(r + "\\n");
                     }
                 }
             }
         };
 
-        function logToConsole(msg) {
-            const div = document.createElement('div');
-            div.className = 'mb-1 fade-in text-cyan-400 font-bold';
-            div.innerText = `[AUTO] ${msg}`;
-            consoleBox.appendChild(div);
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-        }
-
         function startAuto() {
-            const guild = document.getElementById('guild-id').value;
-            const rounds = document.getElementById('rounds').value;
+            autoGuild = document.getElementById('auto-guild').value;
+            autoRounds = document.getElementById('auto-rounds').value;
+            if(!autoGuild || !autoRounds) return alert("Please fill Guild ID and Matches!");
             
-            if(!guild || !rounds) {
-                alert("Please fill both Guild ID and Matches!");
-                return;
-            }
-            
-            autoGuild = guild;
-            autoRounds = rounds;
-            autoState = 1; // Start pipeline
-            
-            logToConsole("Initializing Auto Pipeline...");
-            ws.send("2\\n"); // Select Option 2 (Join Guild)
+            autoState = 1;
+            consoleBox.innerHTML = '';
+            ws.send("1\\n"); // Start Generate
         }
 
         function triggerAction(choice) {
             if (ws.readyState === WebSocket.OPEN) {
+                autoState = 0; // Reset auto
                 ws.send(choice + "\\n");
             }
         }
@@ -309,8 +263,7 @@ class WebStdout:
                     active_websocket.send_text(json.dumps({"type": "output", "message": text})),
                     web_loop
                 )
-            except Exception:
-                pass
+            except Exception: pass
     def flush(self): original_stdout.flush()
     def isatty(self): return False
 
@@ -383,13 +336,28 @@ if __name__ == '__main__':
     _install_google_dns()
 
 # ==========================================
-# 💻 ORIGINAL BOT CODE (UNTOUCHED)
+# 💻 ORIGINAL BOT CODE
 # ==========================================
 from shared_accounts import load_accounts
 import nggl_core as nggl
 from rank_config import MATCH_MODE, MODE_LABEL, WORKER_FILE, require_mode
 from br_lifecycle import next_br_requeue_delay
 from br_match_deadline import BR_MATCH_FALLBACK_EXIT_CODE
+
+async def run_script(script_name):
+    print(f"  Starting {script_name}...", flush=True)
+    proc = await asyncio.create_subprocess_exec(
+        sys.executable, "-u", str(ROOT/script_name),
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.STDOUT,
+        cwd=str(ROOT)
+    )
+    while True:
+        line = await proc.stdout.readline()
+        if not line: break
+        print("  " + line.decode('utf-8', errors='replace').strip(), flush=True)
+    await proc.wait()
+    print(f"  {script_name} finished.", flush=True)
 
 def select_accounts():
     accounts=load_accounts(str(ROOT/'account.json'))
@@ -572,7 +540,8 @@ async def main():
             except EOFError: break
             
             if choice=='0': break
-            if choice=='1': subprocess.run([sys.executable,str(ROOT/'generate_accounts.py')],cwd=str(ROOT),check=False)
+            if choice=='1': 
+                await run_script('generate_accounts.py')
             elif choice=='2': await join_guild()
             elif choice=='3': await start_matches()
             elif choice=='4':
