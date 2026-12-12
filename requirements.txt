@@ -1,5 +1,8 @@
 fastapi
 uvicorn[standard]
+uvloop
+httptools
+websockets
 requests
 urllib3
 aiohttp

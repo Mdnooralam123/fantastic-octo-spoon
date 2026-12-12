@@ -16,6 +16,8 @@ import hashlib
 import uuid
 import threading
 import queue
+import time
+import builtins
 from pathlib import Path
 
 # --- WEB UI IMPORTS ---
@@ -27,18 +29,18 @@ import uvicorn
 from device_profiles import PROFILES, DEFAULT_REPORTED_IP
 
 os.environ.setdefault('PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION','python')
-ROOT=Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 
 # ==========================================
-# 🌐 WEB UI BACKEND & HTML (Integrated)
+# 🌐 WEB UI BACKEND GLOBALS
 # ==========================================
 app = FastAPI()
 input_queue = queue.Queue()
 active_websocket = None
+web_loop = None
 original_stdout = sys.stdout
 
-# Premium HTML UI with Step-by-Step Dynamic Inputs
 HTML_CONTENT = """
 <!DOCTYPE html>
 <html lang="en">
@@ -74,7 +76,6 @@ HTML_CONTENT = """
         .console-box::-webkit-scrollbar { width: 8px; }
         .console-box::-webkit-scrollbar-track { background: #000; }
         .console-box::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        
         .glow-text { text-shadow: 0 0 10px rgba(34,211,238,0.6); }
         .btn-neon {
             background: linear-gradient(135deg, #0ea5e9, #2563eb);
@@ -89,24 +90,15 @@ HTML_CONTENT = """
             box-shadow: 0 0 10px rgba(139,92,246,0.4);
         }
         .btn-purple:hover { box-shadow: 0 0 25px rgba(139,92,246,0.8); transform: scale(1.02); }
-        
-        .input-panel {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: translateY(20px);
-            opacity: 0;
-        }
+        .input-panel { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); transform: translateY(20px); opacity: 0; }
         .input-panel.active { transform: translateY(0); opacity: 1; }
-        
         .fade-in { animation: fadeIn 0.3s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-        
         .pulse-dot { animation: pulse 2s infinite; }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
     </style>
 </head>
 <body class="h-screen flex flex-col p-4 md:p-6 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-[#050810] to-black">
-
-    <!-- Header -->
     <header class="flex justify-between items-center mb-4 glass-panel p-4 rounded-xl shadow-lg border-cyan-500/30">
         <div>
             <h1 class="text-2xl md:text-3xl font-bold text-cyan-400 glow-text tracking-wider">💀 YASH × PRO 💀</h1>
@@ -120,9 +112,7 @@ HTML_CONTENT = """
             <p class="text-[10px] text-slate-400 mt-1">Dev: @YASHBHAIx</p>
         </div>
     </header>
-
     <div class="flex-1 grid grid-cols-1 md:grid-cols-4 gap-4 overflow-hidden">
-        <!-- Sidebar Controls -->
         <div class="md:col-span-1 glass-panel p-4 rounded-xl flex flex-col gap-3 border-slate-700/50">
             <h2 class="text-cyan-300 font-bold mb-2 border-b border-cyan-500/30 pb-2">Quick Actions</h2>
             <button onclick="sendDirectInput('1')" class="btn-neon text-white py-3 rounded-lg font-bold btn-text tracking-wide">1. Generate</button>
@@ -131,12 +121,8 @@ HTML_CONTENT = """
             <button onclick="sendDirectInput('4')" class="btn-neon text-white py-3 rounded-lg font-bold btn-text tracking-wide">4. Show Accounts</button>
             <button onclick="sendDirectInput('0')" class="bg-red-900/80 hover:bg-red-700 border border-red-500/50 text-white py-3 rounded-lg font-bold btn-text mt-auto tracking-wide transition-all">0. Exit / Stop</button>
         </div>
-
-        <!-- Main Console -->
         <div class="md:col-span-3 flex flex-col h-full">
             <div id="console-output" class="console-box flex-1"></div>
-            
-            <!-- Step-by-Step Dynamic Input Area -->
             <div id="input-panel" class="mt-4 glass-panel p-4 rounded-xl input-panel hidden border-cyan-500/50">
                 <p id="prompt-text" class="text-cyan-300 font-semibold mb-2 text-sm"></p>
                 <div class="flex gap-2">
@@ -146,7 +132,6 @@ HTML_CONTENT = """
             </div>
         </div>
     </div>
-
     <script>
         const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
         const ws = new WebSocket(wsProtocol + window.location.host + '/ws');
@@ -154,27 +139,20 @@ HTML_CONTENT = """
         const inputPanel = document.getElementById('input-panel');
         const promptText = document.getElementById('prompt-text');
         const dynamicInput = document.getElementById('dynamic-input');
-
         ws.onmessage = function(event) {
             const data = JSON.parse(event.data);
-            
             if (data.type === 'output') {
-                // Append text with animation
                 const span = document.createElement('span');
                 span.className = 'fade-in';
                 span.innerText = data.message;
                 consoleBox.appendChild(span);
                 consoleBox.scrollTop = consoleBox.scrollHeight;
-            } 
-            else if (data.type === 'prompt') {
-                // Show dynamic input
+            } else if (data.type === 'prompt') {
                 promptText.innerText = data.message;
                 inputPanel.classList.remove('hidden');
                 setTimeout(() => inputPanel.classList.add('active'), 10);
                 dynamicInput.value = '';
                 dynamicInput.focus();
-                
-                // Custom styling based on prompt
                 if(data.message.includes("Account numbers")) {
                     dynamicInput.placeholder = "e.g., 1,2,3 or 'all'";
                 } else if (data.message.includes("Guild ID")) {
@@ -186,22 +164,18 @@ HTML_CONTENT = """
                     dynamicInput.type = "text";
                     dynamicInput.placeholder = "Type here...";
                 }
-            }
-            else if (data.type === 'clear_input') {
+            } else if (data.type === 'clear_input') {
                 inputPanel.classList.remove('active');
                 setTimeout(() => inputPanel.classList.add('hidden'), 300);
             }
         };
-
         function sendDirectInput(val) {
             if (ws.readyState === WebSocket.OPEN) {
                 ws.send(val + "\\n");
-                // Hide current input panel if active
                 inputPanel.classList.remove('active');
                 setTimeout(() => inputPanel.classList.add('hidden'), 300);
             }
         }
-
         function submitInput() {
             const val = dynamicInput.value;
             if (val.trim() !== '') {
@@ -209,10 +183,7 @@ HTML_CONTENT = """
                 dynamicInput.value = '';
             }
         }
-
-        function handleEnter(e) {
-            if (e.key === 'Enter') submitInput();
-        }
+        function handleEnter(e) { if (e.key === 'Enter') submitInput(); }
     </script>
 </body>
 </html>
@@ -234,14 +205,17 @@ async def websocket_endpoint(websocket: WebSocket):
     except WebSocketDisconnect:
         active_websocket = None
 
-# Custom STDOUT to capture all prints and send to Web UI
+
+# ==========================================
+# 💻 STDOUT / INPUT HOOKS
+# ==========================================
 class WebStdout:
     def write(self, text):
-        if not text.strip(): return
-        original_stdout.write(text) # Still write to terminal
-        if active_websocket:
+        if not text.strip():
+            return
+        original_stdout.write(text)
+        if active_websocket and web_loop:
             try:
-                # We use asyncio to send to websocket from sync context
                 asyncio.run_coroutine_threadsafe(
                     active_websocket.send_text(json.dumps({"type": "output", "message": text})),
                     web_loop
@@ -250,25 +224,33 @@ class WebStdout:
                 pass
     def flush(self):
         original_stdout.flush()
+    def isatty(self):
+        return False
 
-# Custom INPUT to pause execution and wait for Web UI input
+
 def custom_input(prompt=""):
-    if active_websocket:
-        try:
-            # Tell web UI to show a prompt
-            asyncio.run_coroutine_threadsafe(
-                active_websocket.send_text(json.dumps({"type": "prompt", "message": prompt})),
-                web_loop
-            )
-        except Exception:
-            pass
-    else:
-        # If no web UI connected, fallback to terminal
-        return original_input(prompt)
-    
-    # Block and wait for input from queue
+    # If no web client and we are in a real terminal -> use stdin
+    if active_websocket is None:
+        if sys.stdin.isatty():
+            try:
+                return builtins.input(prompt)
+            except EOFError:
+                pass
+        # Non-interactive (Render/cloud) OR EOF: wait for web client
+        while active_websocket is None:
+            time.sleep(0.2)
+
+    # Send prompt to web UI
+    try:
+        asyncio.run_coroutine_threadsafe(
+            active_websocket.send_text(json.dumps({"type": "prompt", "message": prompt})),
+            web_loop
+        )
+    except Exception:
+        pass
+
     result = input_queue.get()
-    # Hide input panel in UI after getting input
+
     try:
         asyncio.run_coroutine_threadsafe(
             active_websocket.send_text(json.dumps({"type": "clear_input"})),
@@ -276,19 +258,17 @@ def custom_input(prompt=""):
         )
     except Exception:
         pass
+
     return result
 
-# Save original input before overriding
-original_input = builtins.input if 'builtins' in locals() else __builtins__.input
-import builtins
+
 original_input = builtins.input
 builtins.input = custom_input
 
 
 # ==========================================
-# 💻 ORIGINAL BOT LOGIC (UNTOUCHED)
+# 🔧 REQUIREMENT CHECK
 # ==========================================
-
 _REQUIREMENT_MODULES = {
     'httpx': 'httpx',
     'google-play-scraper': 'google_play_scraper',
@@ -298,6 +278,10 @@ _REQUIREMENT_MODULES = {
     'requests': 'requests',
     'aiohttp': 'aiohttp',
     'urllib3': 'urllib3',
+    'fastapi': 'fastapi',
+    'uvicorn': 'uvicorn',
+    'jinja2': 'jinja2',
+    'python-multipart': 'multipart',
 }
 
 def _missing_requirements(requirements_file):
@@ -306,19 +290,25 @@ def _missing_requirements(requirements_file):
         name = raw.strip()
         if not name or name.startswith('#'):
             continue
-        if name not in _REQUIREMENT_MODULES:
-            raise ValueError(f'Unsupported requirement entry: {name}')
+        # Strip extras like [standard] and version pins
+        base_name = name.split('[')[0].split('=')[0].split('>')[0].split('<')[0].split('~')[0].strip()
+        if base_name not in _REQUIREMENT_MODULES:
+            # Unknown package (not tracked here) — skip; pip handles it in build step
+            continue
         try:
-            importlib.metadata.version(name)
-            spec = importlib.util.find_spec(_REQUIREMENT_MODULES[name])
+            importlib.metadata.version(base_name)
+            spec = importlib.util.find_spec(_REQUIREMENT_MODULES[base_name])
         except (importlib.metadata.PackageNotFoundError, ImportError, ModuleNotFoundError, ValueError):
             spec = None
         if spec is None:
-            missing.append(name)
+            missing.append(base_name)
     return missing
+
 
 def ensure_requirements():
     requirements_file = ROOT / 'requirements.txt'
+    if not requirements_file.exists():
+        return
     missing = _missing_requirements(requirements_file)
     if not missing:
         return
@@ -334,6 +324,10 @@ def ensure_requirements():
         raise RuntimeError('Requirements still unavailable after installation: ' + ', '.join(remaining))
     print('  Requirements installed. Starting MIDxCYBERZONE...', flush=True)
 
+
+# ==========================================
+# 🔧 GOOGLE DNS INSTALL (only when run directly)
+# ==========================================
 if __name__ == '__main__':
     from google_dns import install as _install_google_dns
     _install_google_dns()
@@ -345,6 +339,10 @@ if __name__ == '__main__':
         print('  Install pip and check your internet connection, then retry.', file=sys.stderr)
         sys.exit(1)
 
+
+# ==========================================
+# 💻 ORIGINAL BOT CODE (UNTOUCHED)
+# ==========================================
 from shared_accounts import load_accounts
 import nggl_core as nggl
 from rank_config import MATCH_MODE, MODE_LABEL, WORKER_FILE, require_mode
@@ -352,14 +350,28 @@ from br_lifecycle import next_br_requeue_delay
 from br_match_deadline import BR_MATCH_FALLBACK_EXIT_CODE
 
 BANNER_DEVELOPERS = ("@def_rusherexe", "@LONECODEX_OFFICIAL", "@Mid2n")
+_BANNER_GLYPHS = {
+    'Y': ('*   *', ' * * ', '  *  ', '  *  ', '  *  '),
+    'A': (' *** ', '*   *', '*****', '*   *', '*   *'),
+    'S': (' ****', '*    ', ' *** ', '    *', '**** '),
+    'H': ('*   *', '*   *', '*****', '*   *', '*   *'),
+    'I': ('*****', '  *  ', '  *  ', '  *  ', '*****'),
+    'D': ('**** ', '*   *', '*   *', '*   *', '**** '),
+    'x': ('*   *', ' * * ', '  *  ', ' * * ', '*   *'),
+    'C': (' ****', '*    ', '*    ', '*    ', ' ****'),
+    'B': ('**** ', '*   *', '**** ', '*   *', '**** '),
+    'E': ('*****', '*    ', '**** ', '*    ', '*****'),
+    'R': ('**** ', '*   *', '**** ', '*  * ', '*   *'),
+    'Z': ('*****', '   * ', '  *  ', ' *   ', '*****'),
+    'O': (' *** ', '*   *', '*   *', '*   *', ' *** '),
+    'N': ('*   *', '**  *', '* * *', '*  **', '*   *'),
+}
+
 
 def banner():
     width = max(58, min(78, shutil.get_terminal_size(fallback=(70, 24)).columns))
-    color = False # Disable color for web UI clean look
-    def paint(value, code):
-        return value
     rule = "✦ " + "─" * (width - 6) + " ✦"
-    def centered(value, code="97"):
+    def centered(value):
         print(value.center(width))
     print()
     print(rule)
@@ -386,17 +398,18 @@ def banner():
     print()
     print(rule)
     print()
-    for item, code in (
-        ("💀  [ 1 ]  Generate Guest Accounts", "97"),
-        ("♥️  [ 2 ]  Join Guild Manually", "97"),
-        ("💫  [ 3 ]  Start BR RANK Matches", "97"),
-        ("👑  [ 4 ]  Show Saved Accounts", "97"),
-        ("❌  [ 0 ]  Exit", "91"),
+    for item in (
+        "💀  [ 1 ]  Generate Guest Accounts",
+        "♥️  [ 2 ]  Join Guild Manually",
+        "💫  [ 3 ]  Start BR RANK Matches",
+        "👑  [ 4 ]  Show Saved Accounts",
+        "❌  [ 0 ]  Exit",
     ):
         centered(item)
     print()
     print(rule)
     print()
+
 
 def select_accounts():
     accounts=load_accounts(str(ROOT/'account.json'))
@@ -415,6 +428,7 @@ def select_accounts():
     except ValueError:
         print('  Invalid account selection.')
         return []
+
 
 DEVICE_ROTATION_FILE = ROOT / 'device_rotation.json'
 
@@ -461,8 +475,10 @@ def match_profile(rec):
 def match_reported_ip(rec):
     return _load_rotation()[_rotation_key(rec)]['reported_ip']
 
+
 class LoginFailure(RuntimeError):
     pass
+
 
 async def login(rec, device_id=None, device_profile=None, reported_ip=None, force_fresh=False):
     region=(rec.get('region') or 'IND').upper()
@@ -481,6 +497,7 @@ async def login(rec, device_id=None, device_profile=None, reported_ip=None, forc
     if not ad:
         raise LoginFailure('NGGL login failed; check the stage and HTTP status above')
     return ad
+
 
 def bridge_data(ad):
     def keyhex(name):
@@ -502,6 +519,7 @@ def bridge_data(ad):
         data['br_rank_loading'] = ad['br_rank_loading']
     return data
 
+
 async def join_guild():
     selected=select_accounts()
     if not selected: return
@@ -518,6 +536,7 @@ async def join_guild():
         except Exception as exc:
             print(f"  {rec.get('name') or rec['uid']}: {type(exc).__name__}")
 
+
 async def _await_cleanup_safely(coro):
     task = _create_task(coro)
     interrupted = False
@@ -530,6 +549,7 @@ async def _await_cleanup_safely(coro):
     if interrupted:
         raise asyncio.CancelledError
     return result
+
 
 async def _relay_worker_output(reader, squad_no):
     pending = b''
@@ -546,6 +566,7 @@ async def _relay_worker_output(reader, squad_no):
             pending = b''
     if pending:
         print(f'  [Squad {squad_no}] ' + pending.decode('utf-8', errors='replace').rstrip('\r'), flush=True)
+
 
 async def _stop_worker(proc, relay, isolated_session):
     try:
@@ -584,6 +605,7 @@ async def _stop_worker(proc, relay, isolated_session):
         except asyncio.TimeoutError:
             relay.cancel()
             await _gather(relay, return_exceptions=True)
+
 
 async def launch_worker(data, match_mode=MATCH_MODE, *, squad_no=None):
     match_mode = require_mode(match_mode)
@@ -626,6 +648,7 @@ async def launch_worker(data, match_mode=MATCH_MODE, *, squad_no=None):
     except BaseException:
         await _await_cleanup_safely(_stop_worker(proc, relay, isolated_session))
         raise
+
 
 REQUEUE_MIN_DELAY = 1.0
 REQUEUE_MAX_DELAY = 15.0
@@ -678,6 +701,7 @@ def _plan_parallel_squads(accounts):
         plans.append((number, squad))
     return plans
 
+
 class _SquadReservations:
     def __init__(self):
         self.owners = {}
@@ -707,6 +731,7 @@ class _SquadReservations:
         for uid, owner in tuple(self.owners.items()):
             if owner == squad_no:
                 del self.owners[uid]
+
 
 async def _run_parallel_squad(number, squad, rounds, match_mode, reservations):
     label = f'[Squad {number}]'
@@ -778,6 +803,7 @@ async def _run_parallel_squad(number, squad, rounds, match_mode, reservations):
     finally:
         reservations.release(number)
 
+
 async def start_matches(match_mode=MATCH_MODE):
     match_mode = require_mode(match_mode)
     accounts = load_accounts(str(ROOT / 'account.json'), preserve_slots=True)
@@ -817,6 +843,7 @@ async def start_matches(match_mode=MATCH_MODE):
     print(f'  Parallel BR run finished: {completed} squad(s) completed requested rounds; '
           f'{len(plans) - completed} squad(s) skipped or stopped.')
 
+
 async def main():
     try:
         while True:
@@ -838,7 +865,7 @@ async def main():
         try: await nggl.client.aclose()
         except Exception: pass
 
-# ==========================================
+
 # ==========================================
 # 🚀 START WEB SERVER & BOT TOGETHER
 # ==========================================
@@ -846,31 +873,25 @@ def start_web_server():
     global web_loop
     web_loop = asyncio.new_event_loop()
     asyncio.set_event_loop(web_loop)
-    
-    # Render ka PORT pick karne ke liye (Fallback 8000 for local)
     port = int(os.environ.get("PORT", 8000))
-    
-    config = uvicorn.Config(app, host="0.0.0.0", port=port, loop="asyncio", log_level="error")
+    config = uvicorn.Config(app, host="0.0.0.0", port=port, loop="asyncio", log_level="warning")
     server = uvicorn.Server(config)
     web_loop.run_until_complete(server.serve())
 
+
 if __name__ == '__main__':
-    # Override stdout to capture prints
     sys.stdout = WebStdout()
-    
-    # Start Web Server in a background thread
+
     web_thread = threading.Thread(target=start_web_server, daemon=True)
     web_thread.start()
-    
-    # Dynamic port print for Render/Local
+
     port = int(os.environ.get("PORT", 8000))
     print("\n" + "="*50)
     print("🌐 WEB UI STARTED SUCCESSFULLY!")
     print(f"👉 Open in Browser: http://localhost:{port}")
     print("="*50 + "\n")
-    
-    # Run the original bot logic in main thread
-    try: 
+
+    try:
         asyncio.run(main())
-    except KeyboardInterrupt: 
+    except KeyboardInterrupt:
         print('\n  Stopped.')
