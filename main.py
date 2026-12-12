@@ -839,13 +839,18 @@ async def main():
         except Exception: pass
 
 # ==========================================
+# ==========================================
 # 🚀 START WEB SERVER & BOT TOGETHER
 # ==========================================
 def start_web_server():
     global web_loop
     web_loop = asyncio.new_event_loop()
     asyncio.set_event_loop(web_loop)
-    config = uvicorn.Config(app, host="0.0.0.0", port=8000, loop="asyncio", log_level="error")
+    
+    # Render ka PORT pick karne ke liye (Fallback 8000 for local)
+    port = int(os.environ.get("PORT", 8000))
+    
+    config = uvicorn.Config(app, host="0.0.0.0", port=port, loop="asyncio", log_level="error")
     server = uvicorn.Server(config)
     web_loop.run_until_complete(server.serve())
 
@@ -857,9 +862,11 @@ if __name__ == '__main__':
     web_thread = threading.Thread(target=start_web_server, daemon=True)
     web_thread.start()
     
+    # Dynamic port print for Render/Local
+    port = int(os.environ.get("PORT", 8000))
     print("\n" + "="*50)
     print("🌐 WEB UI STARTED SUCCESSFULLY!")
-    print("👉 Open in Browser: http://localhost:8000")
+    print(f"👉 Open in Browser: http://localhost:{port}")
     print("="*50 + "\n")
     
     # Run the original bot logic in main thread

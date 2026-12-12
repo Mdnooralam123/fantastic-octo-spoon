@@ -1,8 +1,12 @@
+fastapi
+uvicorn[standard]
+requests
+urllib3
+aiohttp
 httpx
 google-play-scraper
 pycryptodome
-protobuf-decoder
 protobuf
-requests
-aiohttp
-urllib3
+protobuf-decoder
+jinja2
+python-multipart
