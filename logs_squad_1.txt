@@ -1,0 +1,13 @@
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[17:48:28.109] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=150.1s rx_idle=0.3s self_age=0.3s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=15645 wrong_source=0 undecodable=12462 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1435 opaque103=0 opaque107=21 opaque139=0 opaque256=0 opaque393=0
+[17:48:28.213] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=150.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=14997 wrong_source=0 undecodable=12135 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1657 opaque103=0 opaque107=22 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=30 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=30 (server acceptance unknown)
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress

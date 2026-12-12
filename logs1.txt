@@ -1,0 +1,407 @@
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[17:48:58.110] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=180.1s rx_idle=0.1s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=19976 wrong_source=0 undecodable=15716 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1485 opaque103=0 opaque107=50 opaque139=0 opaque256=0 opaque393=0
+[17:48:58.214] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=180.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=19493 wrong_source=0 undecodable=15399 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1707 opaque103=0 opaque107=45 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[17:49:28.112] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=210.1s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=24916 wrong_source=0 undecodable=19032 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1535 opaque103=0 opaque107=70 opaque139=0 opaque256=0 opaque393=0
+[17:49:28.214] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=210.2s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=24254 wrong_source=0 undecodable=18674 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1757 opaque103=0 opaque107=65 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=60 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=60 (server acceptance unknown)
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[17:49:58.139] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=240.2s rx_idle=0.0s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=29731 wrong_source=0 undecodable=22272 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1585 opaque103=0 opaque107=78 opaque139=0 opaque256=0 opaque393=0
+[17:49:58.222] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=240.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=28658 wrong_source=0 undecodable=21853 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1801 opaque103=0 opaque107=78 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=90 (server acceptance unknown)
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: movement datagram sent locally; count=90 (server acceptance unknown)
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[17:50:28.154] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=270.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=33743 wrong_source=0 undecodable=25428 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1635 opaque103=0 opaque107=92 opaque139=0 opaque256=0 opaque393=0
+[17:50:28.229] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=270.2s rx_idle=0.1s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=32435 wrong_source=0 undecodable=24921 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1851 opaque103=0 opaque107=90 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[17:50:58.150] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=300.2s rx_idle=0.2s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=37481 wrong_source=0 undecodable=28420 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1685 opaque103=0 opaque107=102 opaque139=0 opaque256=0 opaque393=0
+[17:50:58.236] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=300.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=35981 wrong_source=0 undecodable=27890 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1901 opaque103=0 opaque107=100 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: movement datagram sent locally; count=120 (server acceptance unknown)
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: movement datagram sent locally; count=120 (server acceptance unknown)
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=4 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=5 strategy=wide-turn; no 3s horizontal progress
+[17:51:26.190] [BR-WATCH] [M] phase=thunder_sharma_sent reason=udp_disconnect layout_source=assignment elapsed=328.2s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=37752 wrong_source=0 undecodable=29394 bad_crc=0 end103=0 disconnect4=1 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2162 opaque103=0 opaque107=102 opaque139=0 opaque256=0 opaque393=0
+[17:51:26.195] [UDP [M]] ended reason=udp_disconnect phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=37752 wrong_source=0 undecodable=29394 bad_crc=0
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[17:51:28.202] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=330.2s rx_idle=0.5s self_age=0.5s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=39961 wrong_source=0 undecodable=30512 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1933 opaque103=0 opaque107=109 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: movement datagram sent locally; count=150 (server acceptance unknown)
+[17:51:58.209] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=360.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=43812 wrong_source=0 undecodable=33821 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2228 opaque103=0 opaque107=115 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[17:52:06.058] [BR-WATCH] [S1] phase=thunder_sharma_sent reason=udp_disconnect layout_source=assignment elapsed=368.1s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=2/2 rx=44616 wrong_source=0 undecodable=34522 bad_crc=0 end103=0 disconnect4=1 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2272 opaque103=0 opaque107=115 opaque139=0 opaque256=0 opaque393=0
+[17:52:06.061] [UDP [S1]] ended reason=udp_disconnect phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=44616 wrong_source=0 undecodable=34522 bad_crc=0
+[17:52:06.303] [BR] local sessions ended; server match end remains unconfirmed
+[17:52:06.311] [BR TIMER] Attempt 6ab5df6b12c5: local attempt finished; its fallback is stopped.
+[17:52:11.718] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[17:52:11.809] Tcp Connected => ytguu⁶⁹²¹⁰
+[17:52:22.335] [BR TIMER] Attempt 33affbdde093: all 2 BR assignments received; 690-second end-confirmation fallback started.
+[17:52:22.776] [UDP [S1]] hello sent; waiting for server response
+[17:52:22.995] [UDP [M]] hello sent; waiting for server response
+[17:52:23.709] [UDP [S1]] startup packets sent; awaiting match state
+[17:52:24.281] [UDP [M]] startup packets sent; awaiting match state
+[17:52:52.833] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=30.0s rx_idle=9.8s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1149 wrong_source=0 undecodable=959 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=387 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:52:53.006] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=30.0s rx_idle=9.9s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1089 wrong_source=0 undecodable=908 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=357 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:53:22.819] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=60.0s rx_idle=13.7s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1199 wrong_source=0 undecodable=1007 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=395 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:53:23.007] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=60.0s rx_idle=14.2s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1122 wrong_source=0 undecodable=938 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=370 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:53:52.836] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=90.0s rx_idle=43.7s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1199 wrong_source=0 undecodable=1007 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=395 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:53:53.009] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=90.0s rx_idle=44.2s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1122 wrong_source=0 undecodable=938 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=370 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:54:22.826] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=120.0s rx_idle=73.7s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1199 wrong_source=0 undecodable=1007 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=395 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:54:23.011] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=120.0s rx_idle=74.2s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1122 wrong_source=0 undecodable=938 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=370 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:54:52.834] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=150.0s rx_idle=103.7s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1199 wrong_source=0 undecodable=1007 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=395 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:54:53.012] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=150.0s rx_idle=104.2s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1122 wrong_source=0 undecodable=938 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=370 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:55:22.828] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=180.0s rx_idle=133.7s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1199 wrong_source=0 undecodable=1007 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=395 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:55:23.013] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=180.0s rx_idle=134.2s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1122 wrong_source=0 undecodable=938 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=370 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:55:38.813] [BR-WATCH] [M] phase=thunder_sharma_sent reason=udp_inactive layout_source=assignment elapsed=195.8s rx_idle=150.0s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=1122 wrong_source=0 undecodable=938 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=370 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:55:38.820] [UDP [M]] ended reason=udp_inactive phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=1122 wrong_source=0 undecodable=938 bad_crc=0
+[17:55:39.171] [BR-WATCH] [S1] phase=thunder_sharma_sent reason=udp_inactive layout_source=assignment elapsed=196.4s rx_idle=150.0s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=2/2 rx=1199 wrong_source=0 undecodable=1007 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=395 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[17:55:39.177] [UDP [S1]] ended reason=udp_inactive phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=1199 wrong_source=0 undecodable=1007 bad_crc=0
+[17:55:39.396] [BR] local sessions ended; server match end remains unconfirmed
+[17:55:39.410] [BR TIMER] Attempt 33affbdde093: local attempt finished; its fallback is stopped.
+[17:56:20.477] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[17:56:20.543] Tcp Connected => ytguu⁶⁹²¹⁰
+[17:58:07.925] Tcp Connected => ytguu⁶⁹²¹⁰
+[17:58:08.277] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[17:58:42.891] Tcp Connected => ytguu⁶⁹²¹⁰
+[17:58:42.936] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[17:59:18.586] Tcp Connected => ytguu⁶⁹²¹⁰
+[17:59:18.615] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[17:59:53.839] Tcp Connected => ytguu⁶⁹²¹⁰
+[17:59:53.959] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[18:00:28.976] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[18:00:29.030] Tcp Connected => ytguu⁶⁹²¹⁰
+[18:01:04.528] Tcp Connected => ytguu⁶⁹²¹⁰
+[18:01:15.741] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[18:01:50.227] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[18:01:50.525] Tcp Connected => ytguu⁶⁹²¹⁰
+[18:02:43.203] [BR TIMER] Attempt 9755e79bd883: all 2 BR assignments received; 690-second end-confirmation fallback started.
+[18:02:43.806] [UDP [S1]] hello sent; waiting for server response
+[18:02:43.916] [UDP [M]] hello sent; waiting for server response
+[18:02:44.835] [UDP [M]] startup packets sent; awaiting match state
+[18:02:45.056] [UDP [S1]] startup packets sent; awaiting match state
+[18:03:13.817] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=30.0s rx_idle=0.0s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=3201 wrong_source=0 undecodable=2724 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=624 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[18:03:13.927] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=30.0s rx_idle=0.1s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=3357 wrong_source=0 undecodable=2811 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=460 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: waiting position/assignment gate 69983ms
+[MOVE STATE] [S1]: waiting position/assignment gate 69999ms
+[18:03:43.838] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=60.0s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=7280 wrong_source=0 undecodable=6290 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=905 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[18:03:43.936] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=60.0s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=7658 wrong_source=0 undecodable=6416 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=516 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[18:04:13.839] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=90.0s rx_idle=0.1s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=11027 wrong_source=0 undecodable=9362 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=989 opaque103=0 opaque107=2 opaque139=0 opaque256=0 opaque393=0
+[18:04:13.936] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=90.0s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=11678 wrong_source=0 undecodable=9550 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=566 opaque103=0 opaque107=2 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: movement datagram sent locally; count=1 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=1 (server acceptance unknown)
+[18:04:43.846] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=120.0s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=15076 wrong_source=0 undecodable=12425 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1039 opaque103=0 opaque107=2 opaque139=0 opaque256=0 opaque393=0
+[18:04:43.936] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=120.0s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=15421 wrong_source=0 undecodable=12449 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=616 opaque103=0 opaque107=13 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[18:05:13.853] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=150.0s rx_idle=0.3s self_age=0.4s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=18910 wrong_source=0 undecodable=15591 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1089 opaque103=0 opaque107=12 opaque139=0 opaque256=0 opaque393=0
+[18:05:13.941] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=150.0s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=19110 wrong_source=0 undecodable=15392 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=658 opaque103=0 opaque107=16 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=30 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=30 (server acceptance unknown)
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[18:05:43.854] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=180.0s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=22420 wrong_source=0 undecodable=18558 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1139 opaque103=0 opaque107=17 opaque139=0 opaque256=0 opaque393=0
+[18:05:43.953] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=180.0s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=22472 wrong_source=0 undecodable=18312 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=692 opaque103=0 opaque107=22 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: movement datagram sent locally; count=60 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=60 (server acceptance unknown)
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[18:06:13.871] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=210.1s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=26801 wrong_source=0 undecodable=21929 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1189 opaque103=0 opaque107=25 opaque139=0 opaque256=0 opaque393=0
+[18:06:13.955] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=210.0s rx_idle=0.1s self_age=0.3s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=26693 wrong_source=0 undecodable=21650 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=742 opaque103=0 opaque107=28 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[18:06:43.900] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=240.1s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=30798 wrong_source=0 undecodable=25140 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1239 opaque103=0 opaque107=32 opaque139=0 opaque256=0 opaque393=0
+[18:06:43.990] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=240.1s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=31005 wrong_source=0 undecodable=24866 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=792 opaque103=0 opaque107=33 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=90 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=90 (server acceptance unknown)
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[18:07:13.901] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=270.1s rx_idle=0.1s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=34656 wrong_source=0 undecodable=28361 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1289 opaque103=0 opaque107=38 opaque139=2 opaque256=0 opaque393=0
+[18:07:13.993] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=270.1s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=35002 wrong_source=0 undecodable=28074 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=842 opaque103=0 opaque107=44 opaque139=2 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=120 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=120 (server acceptance unknown)
+[18:07:43.908] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=300.1s rx_idle=0.0s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=38626 wrong_source=0 undecodable=31674 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1338 opaque103=0 opaque107=49 opaque139=3 opaque256=0 opaque393=0
+[18:07:44.003] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=300.1s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=39107 wrong_source=0 undecodable=31395 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=892 opaque103=0 opaque107=58 opaque139=3 opaque256=0 opaque393=0
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[18:08:14.333] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=330.5s rx_idle=2.6s self_age=2.6s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=41591 wrong_source=0 undecodable=34113 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1338 opaque103=0 opaque107=55 opaque139=3 opaque256=0 opaque393=0
+[18:08:14.553] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=330.6s rx_idle=1.2s self_age=1.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=42413 wrong_source=0 undecodable=34088 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=942 opaque103=0 opaque107=72 opaque139=3 opaque256=0 opaque393=0
+[18:08:15.357] [BR-WATCH] [M] phase=thunder_sharma_sent reason=udp_disconnect layout_source=assignment elapsed=331.4s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=42472 wrong_source=0 undecodable=34140 bad_crc=0 end103=0 disconnect4=1 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=942 opaque103=0 opaque107=72 opaque139=3 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[18:08:15.549] [UDP [M]] ended reason=udp_disconnect phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=42472 wrong_source=0 undecodable=34140 bad_crc=0
+[MOVE STATE] [S1]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: paused: self-state age=5.0s
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[MOVE STATE] [S1]: planner reset after 10.2s without position; waiting for fresh state
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[18:08:44.336] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=360.5s rx_idle=22.5s self_age=22.5s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=41988 wrong_source=0 undecodable=34471 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1388 opaque103=0 opaque107=58 opaque139=3 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: paused: self-state age=35.2s
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[18:09:14.338] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=390.5s rx_idle=52.5s self_age=52.5s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=41988 wrong_source=0 undecodable=34471 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1388 opaque103=0 opaque107=58 opaque139=3 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: paused: self-state age=65.2s
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[18:09:44.339] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=420.5s rx_idle=82.5s self_age=82.5s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=41988 wrong_source=0 undecodable=34471 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1388 opaque103=0 opaque107=58 opaque139=3 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: paused: self-state age=95.2s
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[18:10:14.341] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=450.5s rx_idle=112.5s self_age=112.5s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=41988 wrong_source=0 undecodable=34471 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1388 opaque103=0 opaque107=58 opaque139=3 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: paused: self-state age=125.3s
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[MOVE STATE] [S1]: send blocked: stale=True position=True slot_fields=True
+[18:10:44.342] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=480.5s rx_idle=142.5s self_age=142.5s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=41988 wrong_source=0 undecodable=34471 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1388 opaque103=0 opaque107=58 opaque139=3 opaque256=0 opaque393=0
+[18:10:51.803] [BR-WATCH] [S1] phase=thunder_sharma_sent reason=udp_inactive layout_source=assignment elapsed=488.0s rx_idle=150.0s self_age=150.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=2/2 rx=41988 wrong_source=0 undecodable=34471 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1388 opaque103=0 opaque107=58 opaque139=3 opaque256=0 opaque393=0
+[18:10:51.807] [UDP [S1]] ended reason=udp_inactive phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=41988 wrong_source=0 undecodable=34471 bad_crc=0
+[18:10:51.853] [BR] local sessions ended; server match end remains unconfirmed
+[18:10:51.863] [BR TIMER] Attempt 9755e79bd883: local attempt finished; its fallback is stopped.
+[18:11:01.933] Tcp Connected => ytguu⁶⁹²¹⁰
+[18:11:01.977] Tcp Connected => HEARTLE⁹⁵⁰⁴²
+[18:11:57.251] [BR TIMER] Attempt 9624f404a87f: all 2 BR assignments received; 690-second end-confirmation fallback started.
+[18:11:57.456] [UDP [S1]] hello sent; waiting for server response
+[18:11:57.768] [UDP [M]] hello sent; waiting for server response
+[18:11:58.267] [UDP [S1]] startup packets sent; awaiting match state
+[18:11:58.626] [UDP [M]] startup packets sent; awaiting match state
+[18:12:27.492] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=30.0s rx_idle=0.2s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1948 wrong_source=0 undecodable=1632 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=475 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[18:12:27.774] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=30.0s rx_idle=0.4s self_age=none started=1 state_seen=1 self_id=0 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=1962 wrong_source=0 undecodable=1648 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=412 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: waiting position/assignment gate 69999ms
+[MOVE STATE] [S1]: waiting position/assignment gate 69998ms
+[18:12:57.513] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=60.1s rx_idle=0.3s self_age=0.3s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=4833 wrong_source=0 undecodable=4191 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1048 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[18:12:57.809] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=60.0s rx_idle=0.3s self_age=0.3s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=5086 wrong_source=0 undecodable=4444 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1004 opaque103=0 opaque107=0 opaque139=0 opaque256=0 opaque393=0
+[18:13:27.513] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=90.1s rx_idle=0.2s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=6769 wrong_source=0 undecodable=5904 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1625 opaque103=0 opaque107=1 opaque139=0 opaque256=0 opaque393=0
+[18:13:27.846] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=90.1s rx_idle=0.5s self_age=0.6s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=7576 wrong_source=0 undecodable=6673 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1529 opaque103=0 opaque107=1 opaque139=0 opaque256=0 opaque393=0
+[MOVE STATE] [M]: movement datagram sent locally; count=1 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=1 (server acceptance unknown)
+[18:13:57.530] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=120.1s rx_idle=0.2s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=9761 wrong_source=0 undecodable=8499 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1894 opaque103=0 opaque107=1 opaque139=2 opaque256=0 opaque393=0
+[18:13:57.856] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=120.1s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=10753 wrong_source=0 undecodable=9489 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2030 opaque103=0 opaque107=1 opaque139=2 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[18:14:27.538] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=150.1s rx_idle=0.1s self_age=0.3s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=13671 wrong_source=0 undecodable=11829 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=1938 opaque103=0 opaque107=3 opaque139=3 opaque256=0 opaque393=0
+[18:14:27.857] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=150.1s rx_idle=0.1s self_age=0.5s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=14739 wrong_source=0 undecodable=12810 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2081 opaque103=0 opaque107=3 opaque139=3 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=30 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=30 (server acceptance unknown)
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[18:14:57.567] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=180.1s rx_idle=0.2s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=16597 wrong_source=0 undecodable=14447 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2347 opaque103=0 opaque107=7 opaque139=4 opaque256=0 opaque393=0
+[18:14:57.877] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=180.1s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=18385 wrong_source=0 undecodable=16001 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2130 opaque103=0 opaque107=9 opaque139=4 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[18:15:27.570] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=210.1s rx_idle=0.1s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=18646 wrong_source=0 undecodable=16215 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2749 opaque103=0 opaque107=9 opaque139=5 opaque256=0 opaque393=0
+[18:15:27.882] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=210.1s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=21211 wrong_source=0 undecodable=18462 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2296 opaque103=0 opaque107=14 opaque139=7 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=60 (server acceptance unknown)
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: movement datagram sent locally; count=60 (server acceptance unknown)
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[18:15:57.572] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=240.1s rx_idle=0.0s self_age=0.0s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=21065 wrong_source=0 undecodable=18208 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3148 opaque103=0 opaque107=11 opaque139=6 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=4 strategy=wide-turn; no 3s horizontal progress
+[18:15:57.935] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=240.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=23470 wrong_source=0 undecodable=20327 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=2601 opaque103=0 opaque107=16 opaque139=8 opaque256=0 opaque393=0
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=5 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=6 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=7 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=8 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=90 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=90 (server acceptance unknown)
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=9 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=10 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[18:16:27.574] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=270.1s rx_idle=0.1s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=25037 wrong_source=0 undecodable=21495 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3245 opaque103=0 opaque107=14 opaque139=7 opaque256=0 opaque393=0
+[18:16:27.956] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=270.2s rx_idle=0.0s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=27178 wrong_source=0 undecodable=23436 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3009 opaque103=0 opaque107=19 opaque139=9 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=11 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=3 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=12 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=13 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=14 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=15 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=16 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=17 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[18:16:57.591] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=300.1s rx_idle=0.0s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=28928 wrong_source=0 undecodable=24623 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3295 opaque103=0 opaque107=14 opaque139=8 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=18 strategy=wide-turn; no 3s horizontal progress
+[18:16:57.979] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=300.2s rx_idle=0.0s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=30961 wrong_source=0 undecodable=26563 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3059 opaque103=0 opaque107=19 opaque139=10 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=19 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=120 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=120 (server acceptance unknown)
+[MOVE STATE] [M]: obstacle recovery attempt=20 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=21 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=22 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=23 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=24 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=25 strategy=wide-turn; no 3s horizontal progress
+[18:17:27.604] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=330.1s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=32810 wrong_source=0 undecodable=27611 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3345 opaque103=0 opaque107=23 opaque139=12 opaque256=0 opaque393=0
+[18:17:27.981] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=330.2s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=34763 wrong_source=0 undecodable=29567 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3109 opaque103=0 opaque107=24 opaque139=10 opaque256=0 opaque393=0
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=26 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=27 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=28 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=29 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=30 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: movement datagram sent locally; count=150 (server acceptance unknown)
+[MOVE STATE] [S1]: movement datagram sent locally; count=150 (server acceptance unknown)
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=31 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=32 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[18:17:57.608] [BR-WATCH] [S1] phase=thunder_sharma_sent layout_source=assignment elapsed=360.1s rx_idle=0.2s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=36374 wrong_source=0 undecodable=30755 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3393 opaque103=0 opaque107=31 opaque139=19 opaque256=0 opaque393=0
+[18:17:58.014] [BR-WATCH] [M] phase=thunder_sharma_sent layout_source=assignment elapsed=360.2s rx_idle=0.0s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=0/2 rx=38378 wrong_source=0 undecodable=32666 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3159 opaque103=0 opaque107=29 opaque139=18 opaque256=0 opaque393=0
+[MOVE STATE] [M]: obstacle recovery attempt=33 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=34 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=35 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=2 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=36 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [S1]: obstacle recovery attempt=1 strategy=capture-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=37 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: obstacle recovery attempt=38 strategy=wide-turn; no 3s horizontal progress
+[MOVE STATE] [M]: experimental jump-shaped movement state sent; jump unconfirmed
+[MOVE STATE] [M]: obstacle recovery attempt=39 strategy=wide-turn; no 3s horizontal progress
+[18:18:26.376] [BR-WATCH] [M] phase=thunder_sharma_sent reason=cancelled layout_source=assignment elapsed=388.6s rx_idle=0.1s self_age=0.1s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=1/2 rx=41991 wrong_source=0 undecodable=35604 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3209 opaque103=0 opaque107=31 opaque139=22 opaque256=0 opaque393=0
+[18:18:26.387] [UDP [M]] ended reason=cancelled phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=41991 wrong_source=0 undecodable=35604 bad_crc=0
+[18:18:26.396] [BR-WATCH] [S1] phase=thunder_sharma_sent reason=cancelled layout_source=assignment elapsed=388.9s rx_idle=0.1s self_age=0.2s started=1 state_seen=1 self_id=1 self_dead=0 knocked=0 squad_dead=0/2 squad_ended=2/2 rx=40018 wrong_source=0 undecodable=33710 bad_crc=0 end103=0 disconnect4=0 death107=0 self107=0 unmatched107=0 end_bad_crc=0 end_prestart=0 opaque4=0 opaque101=3443 opaque103=0 opaque107=38 opaque139=27 opaque256=0 opaque393=0
+[18:18:26.401] [UDP [S1]] ended reason=cancelled phase=thunder_sharma_sent startup_sent=True match_state=True hello_sends=1 ack_retries=0 received=40018 wrong_source=0 undecodable=33710 bad_crc=0
